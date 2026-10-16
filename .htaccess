@@ -1,0 +1,14 @@
+# T-293: caminho neutro /avaliacao (a Meta trata o que vem depois do dominio como dado sensivel).
+RewriteEngine On
+
+# 1) Endereco antigo -> /avaliacao, 301, preservando a query string (UTMs, utm_content).
+#    Sem [QSD], o Apache mantem a query string original no destino.
+RewriteCond %{THE_REQUEST} \s/+bumbum-up(\.html)?[\s?] [NC]
+RewriteRule ^ /avaliacao [R=301,L]
+
+# 2) /avaliacao abre avaliacao.html (sem mostrar .html). QSA mantem a query.
+RewriteRule ^avaliacao/?$ /avaliacao.html [L,QSA]
+
+# 3) avaliacao.html digitado direto -> /avaliacao (um unico endereco).
+RewriteCond %{THE_REQUEST} \s/+avaliacao\.html[\s?]
+RewriteRule ^ /avaliacao [R=301,L]
