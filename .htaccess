@@ -8,7 +8,7 @@ RewriteEngine On
 #     Pastas/arquivos ocultos (.claude, .github, .gitignore), briefing, JSON do GTM e exemplos da API.
 #     /.well-known/ fica liberado (validacao de SSL).
 RewriteRule ^\.(claude|github|gitignore) - [F,L]
-RewriteRule ^(briefing-projeto-dra-leticia\.md|gtm/|api/.*\.example$) - [F,L]
+RewriteRule ^(briefing-projeto-dra-leticia\.md|gtm/|api/test\.php$|api/.*\.example$) - [F,L]
 
 # 0b) www -> sem www (um unico endereco), preservando caminho e query string.
 RewriteCond %{HTTP_HOST} ^www\.draleticiaavila\.com$ [NC]
