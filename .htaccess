@@ -4,7 +4,20 @@
 #   /avaliacao-c = pagina do Start Care (antes /start-care)
 RewriteEngine On
 
-# 1) Enderecos antigos -> novos, 301, preservando a query string (UTMs, utm_content).
+# 0a) Arquivos internos do projeto nao sao servidos (403).
+#     Pastas/arquivos ocultos (.claude, .github, .gitignore), briefing, JSON do GTM e exemplos da API.
+#     /.well-known/ fica liberado (validacao de SSL).
+RewriteRule ^\.(claude|github|gitignore) - [F,L]
+RewriteRule ^(briefing-projeto-dra-leticia\.md|gtm/|api/.*\.example$) - [F,L]
+
+# 0b) www -> sem www (um unico endereco), preservando caminho e query string.
+RewriteCond %{HTTP_HOST} ^www\.draleticiaavila\.com$ [NC]
+RewriteRule ^ https://draleticiaavila.com%{REQUEST_URI} [R=301,L]
+
+# 0c) Barra no final (/avaliacao/) -> sem barra. Com a barra, CSS e imagens relativos quebram.
+RewriteRule ^(avaliacao(-[bc])?)/$ /$1 [R=301,L]
+
+# 1)Enderecos antigos -> novos, 301, preservando a query string (UTMs, utm_content).
 #    Sem [QSD], o Apache mantem a query string original no destino.
 RewriteCond %{THE_REQUEST} \s/+bumbum-up(\.html)?[\s?] [NC]
 RewriteRule ^ /avaliacao [R=301,L]
